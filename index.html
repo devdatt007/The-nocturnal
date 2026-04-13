@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Nocturnal | Luxury Travel Booking</title>
+  <meta
+    name="description"
+    content="The Nocturnal is a quiet-luxury travel booking experience featuring editorial resort stays, curated themes, and concierge-led escape planning."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ivory: #F5F0E8;
+      --ebony: #1A1209;
+      --gold: #C9A96E;
+      --sage: #4A6741;
+      --slate: #2C3A4A;
+      --luxury-shadow: 0 4px 24px rgba(26, 18, 9, 0.07), 0 1px 4px rgba(26, 18, 9, 0.04);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      background: var(--ivory);
+      color: var(--ebony);
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .font-display { font-family: "Cormorant Garamond", serif; }
+    .bg-ivory { background-color: var(--ivory); }
+    .bg-ebony { background-color: var(--ebony); }
+    .bg-gold { background-color: var(--gold); }
+    .bg-sage { background-color: var(--sage); }
+    .bg-slate { background-color: var(--slate); }
+    .text-ivory { color: var(--ivory); }
+    .text-ebony { color: var(--ebony); }
+    .text-gold { color: var(--gold); }
+    .border-gold-soft { border-color: rgba(201, 169, 110, 0.4); }
+    .text-ivory\/82 { color: rgba(245, 240, 232, 0.82); }
+    .text-ivory\/80 { color: rgba(245, 240, 232, 0.80); }
+    .text-ivory\/75 { color: rgba(245, 240, 232, 0.75); }
+    .text-ivory\/70 { color: rgba(245, 240, 232, 0.70); }
+    .text-ivory\/60 { color: rgba(245, 240, 232, 0.60); }
+    .text-ivory\/55 { color: rgba(245, 240, 232, 0.55); }
+    .text-ivory\/50 { color: rgba(245, 240, 232, 0.50); }
+    .text-ebony\/80 { color: rgba(26, 18, 9, 0.80); }
+    .text-ebony\/70 { color: rgba(26, 18, 9, 0.70); }
+    .text-ebony\/65 { color: rgba(26, 18, 9, 0.65); }
+    .text-ebony\/60 { color: rgba(26, 18, 9, 0.60); }
+    .text-ebony\/55 { color: rgba(26, 18, 9, 0.55); }
+    .text-ebony\/50 { color: rgba(26, 18, 9, 0.50); }
+    .placeholder\:text-ebony\/45::placeholder { color: rgba(26, 18, 9, 0.45); }
+    .hover\:text-gold:hover { color: var(--gold); }
+    .hover\:border-gold:hover { border-color: var(--gold); }
+
+    .tracking-label {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .luxury-shadow { box-shadow: var(--luxury-shadow); }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hero-panel {
+      position: relative;
+      min-height: 100vh;
+      height: 100vh;
+      min-height: 100svh;
+      background: var(--ebony);
+      isolation: isolate;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+    }
+
+    .section-divider {
+      height: 0.5px;
+      background: rgba(201, 169, 110, 0.75);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ebony);
+      transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease, color 200ms ease;
+      box-shadow: var(--luxury-shadow);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 32px rgba(26, 18, 9, 0.14);
+    }
+
+    .btn-ebony {
+      background: var(--ebony);
+      color: var(--ivory);
+      transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+      box-shadow: var(--luxury-shadow);
+    }
+
+    .btn-ebony:hover {
+      transform: translateY(-1px);
+      background: #2a1d12;
+    }
+
+    .theme-chip {
+      position: relative;
+      z-index: 2;
+      background: #FFFFFF;
+      color: var(--ebony);
+      border: 1px solid rgba(26, 18, 9, 0.08);
+      box-shadow: var(--luxury-shadow);
+      transition: background-color 220ms ease, color 220ms ease, transform 220ms ease, border-color 220ms ease;
+    }
+
+    .theme-chip:hover,
+    .theme-chip.active {
+      background: var(--ebony);
+      color: var(--ivory);
+      border-color: var(--ebony);
+      transform: translateY(-1px);
+    }
+
+    .stay-card-hidden {
+      display: none;
+    }
+
+    .input-luxury {
+      background: #FFFFFF;
+      border: 1px solid rgba(26, 18, 9, 0.12);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+      box-shadow: var(--luxury-shadow);
+    }
+
+    .input-luxury:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.12);
+    }
+
+    .wishlist-toggle,
+    .wishlist-summary {
+      transition: color 180ms ease, transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .wishlist-toggle:hover,
+    .wishlist-summary:hover {
+      transform: translateY(-1px);
+    }
+
+    .wishlist-toggle.active,
+    .wishlist-summary.active {
+      color: var(--gold);
+    }
+
+    .wishlist-toggle svg,
+    .wishlist-summary svg {
+      stroke: currentColor;
+      fill: transparent;
+      transition: fill 180ms ease, stroke 180ms ease;
+    }
+
+    .wishlist-toggle.active svg,
+    .wishlist-summary.active svg {
+      fill: currentColor;
+      stroke: currentColor;
+    }
+
+    .mobile-nav-link {
+      color: rgba(26, 18, 9, 0.66);
+      transition: color 180ms ease, background-color 180ms ease;
+    }
+
+    .mobile-nav-link.active {
+      color: var(--gold);
+      background: rgba(201, 169, 110, 0.12);
+    }
+
+    .story-trigger,
+    .reel-trigger {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 220ms ease;
+    }
+
+    .story-trigger > span:first-child,
+    .reel-trigger {
+      transition: transform 220ms ease, box-shadow 220ms ease, opacity 220ms ease, background 220ms ease;
+    }
+
+    .story-trigger:hover,
+    .reel-trigger:hover {
+      transform: translateY(-2px);
+    }
+
+    .story-trigger.active > span:first-child {
+      transform: scale(1.03);
+      box-shadow: 0 16px 38px rgba(201, 169, 110, 0.22);
+    }
+
+    .story-trigger.viewed > span:first-child {
+      background: linear-gradient(135deg, rgba(201, 169, 110, 0.36), rgba(201, 169, 110, 0.84));
+      opacity: 0.74;
+    }
+
+    .story-trigger.viewed > span:last-child {
+      color: rgba(26, 18, 9, 0.55);
+    }
+
+    .reel-trigger.active {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .toast {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 0;
+      pointer-events: none;
+      transition: transform 260ms ease, opacity 260ms ease;
+      will-change: transform, opacity;
+    }
+
+    .site-header.nav-hidden {
+      transform: translateY(-8rem);
+      opacity: 0.14;
+    }
+
+    .site-header .nav-shell {
+      pointer-events: auto;
+      margin-top: 1.25rem;
+      transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, color 220ms ease;
+    }
+
+    .site-header.nav-surface .nav-shell {
+      background: rgba(245, 240, 232, 0.97);
+      border-color: rgba(26, 18, 9, 0.08);
+      box-shadow: var(--luxury-shadow);
+    }
+
+    .site-header.nav-surface .nav-adapt {
+      color: var(--ebony);
+    }
+
+    .site-header.nav-surface .nav-heart {
+      color: var(--ebony);
+      border-color: rgba(26, 18, 9, 0.1);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .overlay-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+
+    .overlay-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 320ms ease;
+    }
+
+    .overlay-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .story-viewer-shell,
+    .reel-viewer-shell {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 260ms ease, transform 260ms ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .overlay-backdrop.open .story-viewer-shell,
+    .overlay-backdrop.open .reel-viewer-shell {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .story-viewer-card,
+    .reel-viewer-card {
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.36);
+      pointer-events: none;
+    }
+
+    .overlay-backdrop.open .story-viewer-card,
+    .overlay-backdrop.open .reel-viewer-card {
+      pointer-events: auto;
+    }
+
+    .overlay-close {
+      position: relative;
+      z-index: 35;
+      pointer-events: auto;
+    }
+
+    .overlay-close svg,
+    .overlay-close path {
+      pointer-events: none;
+    }
+
+    .story-progress-track {
+      background: rgba(245, 240, 232, 0.24);
+    }
+
+    .story-progress-fill {
+      width: 0;
+      background: var(--gold);
+    }
+
+    .story-nav-zone {
+      width: 50%;
+      background: transparent;
+      border: 0;
+    }
+
+    .story-nav-zone:focus-visible {
+      outline-offset: -4px;
+    }
+
+    .reel-cover {
+      animation: reelFloat 12s ease-in-out infinite;
+      transform: scale(1.03);
+    }
+
+    .reel-action {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ivory);
+      transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+      box-shadow: var(--luxury-shadow);
+    }
+
+    .reel-action:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .reel-action.active {
+      background: var(--gold);
+      color: var(--ebony);
+      border-color: transparent;
+    }
+
+    .media-pulse {
+      animation: mediaPulse 1.9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes mediaPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.94; }
+      50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+    }
+
+    @keyframes reelFloat {
+      0%, 100% { transform: scale(1.03) translateY(0); }
+      50% { transform: scale(1.08) translateY(-10px); }
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid rgba(201, 169, 110, 0.7);
+      outline-offset: 2px;
+    }
+
+    #stays,
+    #contact {
+      scroll-margin-top: 7rem;
+    }
+
+    #home {
+      scroll-margin-top: 0;
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-0">
+  <header id="siteHeader" class="site-header">
+    <div class="mx-auto max-w-7xl px-5 py-5 sm:px-8 lg:px-12">
+      <div class="nav-shell flex items-center justify-between border border-transparent px-0 py-0 sm:rounded-full sm:px-5 sm:py-4">
+        <a href="#home" class="nav-adapt font-display text-3xl font-light tracking-wide text-ivory sm:text-4xl">The Nocturnal</a>
+        <nav class="hidden items-center gap-10 text-sm tracking-label text-ivory md:flex" aria-label="Primary navigation">
+          <a class="nav-adapt transition hover:text-gold" href="#home">Home</a>
+          <a class="nav-adapt transition hover:text-gold" href="#stays">Stays</a>
+          <a class="nav-adapt transition hover:text-gold" href="#contact">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="btn-gold hidden rounded-full px-5 py-3 text-xs font-medium tracking-label md:inline-flex">Book Now</a>
+          <button
+            id="wishlistSummary"
+            type="button"
+            class="nav-heart wishlist-summary relative inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/10 text-ivory"
+            aria-label="View saved stays"
+          >
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path
+                d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span id="wishlistCount" class="absolute -right-1 -top-1 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-gold px-1 text-[10px] font-medium text-ebony">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="bg-ivory">
+    <section
+      id="home"
+      class="hero-panel overflow-hidden"
+      aria-label="Hero"
+    >
+      <div
+        class="hero-media"
+        aria-hidden="true"
+        style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80');"
+      ></div>
+      <div class="absolute inset-0 bg-[#1A1209]/40"></div>
+      <div class="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-14 pt-28 sm:px-8 lg:px-12 lg:pb-16">
+        <div class="max-w-4xl">
+          <p class="mb-5 text-xs tracking-label text-ivory/80 sm:text-sm">Quiet Luxury Escapes &middot; Concierge Curated</p>
+          <h1 class="font-display text-5xl font-light leading-[1.02] text-ivory sm:text-6xl md:text-7xl lg:text-[5.8rem]">
+            Stay where the world softens
+            <span class="italic text-gold">after dark.</span>
+          </h1>
+          <p class="mt-5 max-w-2xl text-sm leading-7 text-ivory/82 sm:text-base">
+            The Nocturnal curates secluded villas, forest sanctuaries, and cinematic coastlines for travelers who want silence, design, and service in equal measure.
+          </p>
+        </div>
+
+        <form
+          id="heroSearchForm"
+          class="luxury-shadow mt-10 flex w-full max-w-4xl flex-col gap-3 rounded-[2rem] bg-white p-3 sm:flex-row sm:items-center"
+          role="search"
+          aria-label="Search luxury stays"
+        >
+          <div class="flex flex-1 items-center gap-3 rounded-[1.5rem] px-4 py-3">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-ebony/50" aria-hidden="true">
+              <path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14Zm9 16-3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="heroSearchInput"
+              type="search"
+              class="w-full border-0 bg-transparent text-sm text-ebony placeholder:text-ebony/45 focus:outline-none sm:text-base"
+              placeholder="Search moonlit beaches, mountain hideaways, or private villas"
+              aria-label="Search destination or stay type"
+            >
+          </div>
+          <button id="heroSearchButton" type="submit" class="btn-gold rounded-full px-7 py-4 text-xs font-medium tracking-label sm:px-8">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="section-divider mx-5 sm:mx-8 lg:mx-12"></div>
+
+    <section class="px-5 py-14 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p class="tracking-label text-xs text-ebony/55">Guest Stories</p>
+            <h2 class="font-display text-4xl font-light leading-tight text-ebony sm:text-5xl">Faces behind the next unforgettable check-in.</h2>
+          </div>
+          <p class="hidden max-w-sm text-sm leading-6 text-ebony/60 lg:block">
+            Real journeys from hosts, return guests, and tastemakers who travel for atmosphere, architecture, and stillness.
+          </p>
+        </div>
+
+        <div class="hide-scrollbar flex gap-5 overflow-x-auto pb-2">
+          <button type="button" class="story-trigger flex w-24 shrink-0 flex-col items-center gap-3 sm:w-28" data-story-name="Ava" data-story-title="Guest Curator" data-story-image="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" data-story-caption="Ava spent five still evenings between teak decks, moonlit swims, and a dinner service timed to the tide." aria-label="Open Ava's story">
+            <span class="rounded-full bg-gold p-[2px] luxury-shadow">
+              <span class="block h-20 w-20 overflow-hidden rounded-full bg-white sm:h-24 sm:w-24">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80" alt="Ava, guest curator" class="h-full w-full object-cover">
+              </span>
+            </span>
+            <span class="text-center text-[11px] tracking-label text-ebony/70 sm:text-xs">Ava</span>
+          </button>
+          <button type="button" class="story-trigger flex w-24 shrink-0 flex-col items-center gap-3 sm:w-28" data-story-name="Noah" data-story-title="Returning Guest" data-story-image="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" data-story-caption="Noah returns for the mountain air, cedar steam, and the kind of morning light that makes the room feel cinematic." aria-label="Open Noah's story">
+            <span class="rounded-full bg-gold p-[2px] luxury-shadow">
+              <span class="block h-20 w-20 overflow-hidden rounded-full bg-white sm:h-24 sm:w-24">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Noah, returning guest" class="h-full w-full object-cover">
+              </span>
+            </span>
+            <span class="text-center text-[11px] tracking-label text-ebony/70 sm:text-xs">Noah</span>
+          </button>
+          <button type="button" class="story-trigger flex w-24 shrink-0 flex-col items-center gap-3 sm:w-28" data-story-name="Mila" data-story-title="Villa Host" data-story-image="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" data-story-caption="Mila's hosting ritual begins with lemongrass tea, a softly lit arrival path, and a suite already tuned to your pace." aria-label="Open Mila's story">
+            <span class="rounded-full bg-gold p-[2px] luxury-shadow">
+              <span class="block h-20 w-20 overflow-hidden rounded-full bg-white sm:h-24 sm:w-24">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80" alt="Mila, villa host" class="h-full w-full object-cover">
+              </span>
+            </span>
+            <span class="text-center text-[11px] tracking-label text-ebony/70 sm:text-xs">Mila</span>
+          </button>
+          <button type="button" class="story-trigger flex w-24 shrink-0 flex-col items-center gap-3 sm:w-28" data-story-name="Elias" data-story-title="Retreat Designer" data-story-image="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80" data-story-caption="Elias walks through the property at dusk to make sure every lantern, scent note, and lounge line feels effortless." aria-label="Open Elias's story">
+            <span class="rounded-full bg-gold p-[2px] luxury-shadow">
+              <span class="block h-20 w-20 overflow-hidden rounded-full bg-white sm:h-24 sm:w-24">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80" alt="Elias, retreat designer" class="h-full w-full object-cover">
+              </span>
+            </span>
+            <span class="text-center text-[11px] tracking-label text-ebony/70 sm:text-xs">Elias</span>
+          </button>
+          <button type="button" class="story-trigger flex w-24 shrink-0 flex-col items-center gap-3 sm:w-28" data-story-name="Lina" data-story-title="Travel Editor" data-story-image="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=80" data-story-caption="Lina followed the forest trail at first light and called the silence here the most luxurious detail on site." aria-label="Open Lina's story">
+            <span class="rounded-full bg-gold p-[2px] luxury-shadow">
+              <span class="block h-20 w-20 overflow-hidden rounded-full bg-white sm:h-24 sm:w-24">
+                <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=300&q=80" alt="Lina, travel editor" class="h-full w-full object-cover">
+              </span>
+            </span>
+            <span class="text-center text-[11px] tracking-label text-ebony/70 sm:text-xs">Lina</span>
+          </button>
+          <button type="button" class="story-trigger flex w-24 shrink-0 flex-col items-center gap-3 sm:w-28" data-story-name="Theo" data-story-title="Wellness Host" data-story-image="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=900&q=80" data-story-caption="Theo's nightly ritual layers herb steam, low lighting, and a final plunge beneath the canopy before sleep." aria-label="Open Theo's story">
+            <span class="rounded-full bg-gold p-[2px] luxury-shadow">
+              <span class="block h-20 w-20 overflow-hidden rounded-full bg-white sm:h-24 sm:w-24">
+                <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=300&q=80" alt="Theo, wellness host" class="h-full w-full object-cover">
+              </span>
+            </span>
+            <span class="text-center text-[11px] tracking-label text-ebony/70 sm:text-xs">Theo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider mx-5 sm:mx-8 lg:mx-12"></div>
+
+    <section class="px-5 py-14 sm:px-8 lg:px-12" aria-labelledby="reels-heading">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p class="tracking-label text-xs text-ebony/55">Nocturnal Reels</p>
+            <h2 id="reels-heading" class="font-display text-4xl font-light leading-tight text-ebony sm:text-5xl">Motion studies in still luxury.</h2>
+          </div>
+          <p class="hidden max-w-sm text-sm leading-6 text-ebony/60 lg:block">
+            A quick glimpse into dusky pools, cedar-lined spas, midnight dining, and landscapes that feel almost unreal.
+          </p>
+        </div>
+
+        <div class="hide-scrollbar flex gap-5 overflow-x-auto pb-2">
+          <button type="button" class="reel-trigger group relative h-[24rem] w-56 shrink-0 overflow-hidden rounded-[1.75rem] bg-white text-left luxury-shadow sm:w-64" data-reel-title="Saltwater dusk" data-reel-subtitle="Evening Arrival" data-reel-views="328K views" data-reel-likes="18.4K" data-reel-item="moonlit-cove-villa" data-reel-image="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80" data-reel-caption="A quiet flyover of the villa decks, shoreline glow, and the final golden minutes before dinner." aria-label="Open Saltwater dusk reel">
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=700&q=80" alt="Moonlit beach villa at dusk" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/5"></div>
+            <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium tracking-label text-ebony">328K views</span>
+            <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ebony">
+              <svg viewBox="0 0 24 24" class="ml-1 h-5 w-5" aria-hidden="true"><path d="M8 6.5v11l9-5.5-9-5.5Z" fill="currentColor"></path></svg>
+            </span>
+            <div class="absolute inset-x-0 bottom-0 p-5 text-ivory">
+              <p class="tracking-label text-[10px] text-ivory/70">Evening Arrival</p>
+              <h3 class="mt-2 font-display text-3xl font-light">Saltwater dusk</h3>
+            </div>
+          </button>
+          <button type="button" class="reel-trigger group relative h-[24rem] w-56 shrink-0 overflow-hidden rounded-[1.75rem] bg-white text-left luxury-shadow sm:w-64" data-reel-title="Cedar mist" data-reel-subtitle="Spa Ritual" data-reel-views="196K views" data-reel-likes="11.2K" data-reel-item="serein-canopy-lodge" data-reel-image="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" data-reel-caption="Steam rising through the trees, slow pool reflections, and a spa circuit designed for total decompression." aria-label="Open Cedar mist reel">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Forest retreat pool beneath trees" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/5"></div>
+            <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium tracking-label text-ebony">196K views</span>
+            <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ebony">
+              <svg viewBox="0 0 24 24" class="ml-1 h-5 w-5" aria-hidden="true"><path d="M8 6.5v11l9-5.5-9-5.5Z" fill="currentColor"></path></svg>
+            </span>
+            <div class="absolute inset-x-0 bottom-0 p-5 text-ivory">
+              <p class="tracking-label text-[10px] text-ivory/70">Spa Ritual</p>
+              <h3 class="mt-2 font-display text-3xl font-light">Cedar mist</h3>
+            </div>
+          </button>
+          <button type="button" class="reel-trigger group relative h-[24rem] w-56 shrink-0 overflow-hidden rounded-[1.75rem] bg-white text-left luxury-shadow sm:w-64" data-reel-title="Low-lit linen" data-reel-subtitle="Suite Detail" data-reel-views="412K views" data-reel-likes="24.7K" data-reel-item="vale-dor-residence" data-reel-image="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80" data-reel-caption="A close study of candlelight, linen texture, and suite architecture composed for slow evenings inside." aria-label="Open Low-lit linen reel">
+            <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=700&q=80" alt="Elegant candlelit suite interior" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/5"></div>
+            <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium tracking-label text-ebony">412K views</span>
+            <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ebony">
+              <svg viewBox="0 0 24 24" class="ml-1 h-5 w-5" aria-hidden="true"><path d="M8 6.5v11l9-5.5-9-5.5Z" fill="currentColor"></path></svg>
+            </span>
+            <div class="absolute inset-x-0 bottom-0 p-5 text-ivory">
+              <p class="tracking-label text-[10px] text-ivory/70">Suite Detail</p>
+              <h3 class="mt-2 font-display text-3xl font-light">Low-lit linen</h3>
+            </div>
+          </button>
+          <button type="button" class="reel-trigger group relative h-[24rem] w-56 shrink-0 overflow-hidden rounded-[1.75rem] bg-white text-left luxury-shadow sm:w-64" data-reel-title="Cloudline terrace" data-reel-subtitle="Altitude Hour" data-reel-views="251K views" data-reel-likes="16.9K" data-reel-item="cedar-crest-house" data-reel-image="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" data-reel-caption="The terrace opens into the last blue light, with warm interiors behind and the mountain line turning silver." aria-label="Open Cloudline terrace reel">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80" alt="Mountain lodge terrace at twilight" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/5"></div>
+            <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium tracking-label text-ebony">251K views</span>
+            <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ebony">
+              <svg viewBox="0 0 24 24" class="ml-1 h-5 w-5" aria-hidden="true"><path d="M8 6.5v11l9-5.5-9-5.5Z" fill="currentColor"></path></svg>
+            </span>
+            <div class="absolute inset-x-0 bottom-0 p-5 text-ivory">
+              <p class="tracking-label text-[10px] text-ivory/70">Altitude Hour</p>
+              <h3 class="mt-2 font-display text-3xl font-light">Cloudline terrace</h3>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider mx-5 sm:mx-8 lg:mx-12"></div>
+
+    <section class="px-5 py-14 sm:px-8 lg:px-12" aria-labelledby="themes-heading">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-7 flex items-end justify-between gap-4">
+          <div>
+            <p class="tracking-label text-xs text-ebony/55">Curated Themes</p>
+            <h2 id="themes-heading" class="font-display text-4xl font-light leading-tight text-ebony sm:text-5xl">Choose a mood, then let the property answer.</h2>
+          </div>
+          <div class="hidden items-center gap-3 md:flex">
+            <button id="themesPrev" type="button" class="btn-ebony flex h-12 w-12 items-center justify-center rounded-full" aria-label="Scroll themes left">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                <path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <button id="themesNext" type="button" class="btn-gold flex h-12 w-12 items-center justify-center rounded-full" aria-label="Scroll themes right">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="themesRow" class="hide-scrollbar flex gap-4 overflow-x-auto pb-2">
+          <button type="button" class="theme-chip active inline-flex shrink-0 items-center gap-3 rounded-full px-5 py-4 text-xs font-medium tracking-label" data-theme="all" data-label="All Escapes">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="M4 12h16M12 4v16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+            </svg>
+            All Escapes
+          </button>
+          <button type="button" class="theme-chip inline-flex shrink-0 items-center gap-3 rounded-full px-5 py-4 text-xs font-medium tracking-label" data-theme="beach" data-label="Beach Front">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="M3.5 14c1.6-2 3.4-3 5.5-3 3.3 0 4.2 3 7.5 3 1.4 0 2.8-.4 4-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              <path d="M7 8c1.2-.5 2.4-.7 3.5-.7 2.8 0 4.6 1.5 6.2 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+            </svg>
+            Beach Front
+          </button>
+          <button type="button" class="theme-chip inline-flex shrink-0 items-center gap-3 rounded-full px-5 py-4 text-xs font-medium tracking-label" data-theme="mountain" data-label="Mountain Highs">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="m3 18 6-8 4 5 3-4 5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Mountain Highs
+          </button>
+          <button type="button" class="theme-chip inline-flex shrink-0 items-center gap-3 rounded-full px-5 py-4 text-xs font-medium tracking-label" data-theme="villa" data-label="Private Villas">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1v-8.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+            </svg>
+            Private Villas
+          </button>
+          <button type="button" class="theme-chip inline-flex shrink-0 items-center gap-3 rounded-full px-5 py-4 text-xs font-medium tracking-label" data-theme="forest" data-label="Deep Forest">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="m12 4 4 6h-2v5h3l-5 5-5-5h3v-5H8l4-6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+            </svg>
+            Deep Forest
+          </button>
+          <button type="button" class="theme-chip inline-flex shrink-0 items-center gap-3 rounded-full px-5 py-4 text-xs font-medium tracking-label" data-theme="island" data-label="Island Glow">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="M7 19c2-4.2 2.5-8.8 1.5-13M8.5 11.5c3.4-.5 6.7 1 8.5 3.5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+            </svg>
+            Island Glow
+          </button>
+        </div>
+        <p id="themesStatus" class="mt-4 text-sm leading-7 text-ebony/60">All categories are showing. Choose a mood to narrow the collection.</p>
+      </div>
+    </section>
+
+    <div class="section-divider mx-5 sm:mx-8 lg:mx-12"></div>
+
+    <section id="stays" class="px-5 py-14 sm:px-8 lg:px-12" aria-labelledby="stays-heading">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p class="tracking-label text-xs text-ebony/55">Your Top Stays</p>
+            <h2 id="stays-heading" class="font-display text-4xl font-light leading-tight text-ebony sm:text-5xl">Properties selected for long exhale energy.</h2>
+          </div>
+          <p class="hidden max-w-sm text-sm leading-6 text-ebony/60 lg:block">
+            Each stay is chosen for design clarity, service detail, and the rare feeling that time has become slower and more generous.
+          </p>
+        </div>
+
+        <div id="staysRow" class="hide-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
+          <article class="stay-card luxury-shadow relative w-[85vw] shrink-0 snap-start overflow-hidden rounded-[2rem] bg-ebony text-ivory sm:w-[22rem] xl:w-[24rem]" data-item="moonlit-cove-villa" data-theme="beach" data-search="moonlit cove villa maldives beach front overwater">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Moonlit Cove Villa by the sea" class="h-full w-full object-cover">
+              <button type="button" class="wishlist-toggle absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory" aria-label="Add Moonlit Cove Villa to wishlist" aria-pressed="false" data-item="moonlit-cove-villa">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                  <path d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="space-y-5 p-6">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex rounded-full bg-sage px-3 py-2 text-[10px] tracking-label text-ivory">Low-impact arrival</span>
+                <span class="text-sm font-medium text-gold">&#9733; 4.9</span>
+              </div>
+              <div>
+                <h3 class="font-display text-3xl font-light">Moonlit Cove Villa</h3>
+                <p class="mt-2 text-sm tracking-label text-ivory/60">North Male Atoll, Maldives</p>
+              </div>
+              <p class="text-sm leading-7 text-ivory/75">
+                Overwater calm, candlelit decks, and a private butler who times every detail to the rhythm of the tide.
+              </p>
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-[11px] tracking-label text-ivory/55">From / night</p>
+                  <p class="mt-1 text-2xl font-medium text-gold">$1,480</p>
+                </div>
+                <button type="button" class="btn-gold rounded-full px-5 py-3 text-xs font-medium tracking-label">Reserve</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="stay-card luxury-shadow relative w-[85vw] shrink-0 snap-start overflow-hidden rounded-[2rem] bg-ebony text-ivory sm:w-[22rem] xl:w-[24rem]" data-item="cedar-crest-house" data-theme="mountain" data-search="cedar crest house swiss alps mountain chalet spa">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80" alt="Cedar Crest House in the mountains" class="h-full w-full object-cover">
+              <button type="button" class="wishlist-toggle absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory" aria-label="Add Cedar Crest House to wishlist" aria-pressed="false" data-item="cedar-crest-house">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                  <path d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="space-y-5 p-6">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex rounded-full bg-sage px-3 py-2 text-[10px] tracking-label text-ivory">Wellness altitude</span>
+                <span class="text-sm font-medium text-gold">&#9733; 4.8</span>
+              </div>
+              <div>
+                <h3 class="font-display text-3xl font-light">Cedar Crest House</h3>
+                <p class="mt-2 text-sm tracking-label text-ivory/60">Verbier, Switzerland</p>
+              </div>
+              <p class="text-sm leading-7 text-ivory/75">
+                Timber-lined suites, panoramic snowline views, and fireside dining designed for evenings that linger.
+              </p>
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-[11px] tracking-label text-ivory/55">From / night</p>
+                  <p class="mt-1 text-2xl font-medium text-gold">$1,210</p>
+                </div>
+                <button type="button" class="btn-gold rounded-full px-5 py-3 text-xs font-medium tracking-label">Reserve</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="stay-card luxury-shadow relative w-[85vw] shrink-0 snap-start overflow-hidden rounded-[2rem] bg-ebony text-ivory sm:w-[22rem] xl:w-[24rem]" data-item="serein-canopy-lodge" data-theme="forest" data-search="serein canopy lodge bali jungle forest retreat sustainable">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80" alt="Serein Canopy Lodge among tropical trees" class="h-full w-full object-cover">
+              <button type="button" class="wishlist-toggle absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory" aria-label="Add Serein Canopy Lodge to wishlist" aria-pressed="false" data-item="serein-canopy-lodge">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                  <path d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="space-y-5 p-6">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex rounded-full bg-sage px-3 py-2 text-[10px] tracking-label text-ivory">Earth-conscious</span>
+                <span class="text-sm font-medium text-gold">&#9733; 5.0</span>
+              </div>
+              <div>
+                <h3 class="font-display text-3xl font-light">Serein Canopy Lodge</h3>
+                <p class="mt-2 text-sm tracking-label text-ivory/60">Sidemen Valley, Bali</p>
+              </div>
+              <p class="text-sm leading-7 text-ivory/75">
+                Open-air bathing, herbal steam rituals, and architecture that seems to disappear into the canopy.
+              </p>
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-[11px] tracking-label text-ivory/55">From / night</p>
+                  <p class="mt-1 text-2xl font-medium text-gold">$980</p>
+                </div>
+                <button type="button" class="btn-gold rounded-full px-5 py-3 text-xs font-medium tracking-label">Reserve</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="stay-card luxury-shadow relative w-[85vw] shrink-0 snap-start overflow-hidden rounded-[2rem] bg-ebony text-ivory sm:w-[22rem] xl:w-[24rem]" data-item="vale-dor-residence" data-theme="villa" data-search="vale dor residence provence private villa pool estate">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80" alt="Vale d'Or Residence villa interior" class="h-full w-full object-cover">
+              <button type="button" class="wishlist-toggle absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory" aria-label="Add Vale d'Or Residence to wishlist" aria-pressed="false" data-item="vale-dor-residence">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                  <path d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="space-y-5 p-6">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex rounded-full bg-sage px-3 py-2 text-[10px] tracking-label text-ivory">Private chef option</span>
+                <span class="text-sm font-medium text-gold">&#9733; 4.9</span>
+              </div>
+              <div>
+                <h3 class="font-display text-3xl font-light">Vale d'Or Residence</h3>
+                <p class="mt-2 text-sm tracking-label text-ivory/60">Lourmarin, Provence</p>
+              </div>
+              <p class="text-sm leading-7 text-ivory/75">
+                A warm stone estate with olive-grove privacy, long-table dining, and sunset rooms washed in amber.
+              </p>
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-[11px] tracking-label text-ivory/55">From / night</p>
+                  <p class="mt-1 text-2xl font-medium text-gold">$1,760</p>
+                </div>
+                <button type="button" class="btn-gold rounded-full px-5 py-3 text-xs font-medium tracking-label">Reserve</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="stay-card luxury-shadow relative w-[85vw] shrink-0 snap-start overflow-hidden rounded-[2rem] bg-ebony text-ivory sm:w-[22rem] xl:w-[24rem]" data-item="tidal-glass-pavilion" data-theme="island" data-search="tidal glass pavilion seychelles island ocean private deck">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Tidal Glass Pavilion with ocean view" class="h-full w-full object-cover">
+              <button type="button" class="wishlist-toggle absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory" aria-label="Add Tidal Glass Pavilion to wishlist" aria-pressed="false" data-item="tidal-glass-pavilion">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                  <path d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="space-y-5 p-6">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex rounded-full bg-sage px-3 py-2 text-[10px] tracking-label text-ivory">Marine reserve access</span>
+                <span class="text-sm font-medium text-gold">&#9733; 4.7</span>
+              </div>
+              <div>
+                <h3 class="font-display text-3xl font-light">Tidal Glass Pavilion</h3>
+                <p class="mt-2 text-sm tracking-label text-ivory/60">La Digue, Seychelles</p>
+              </div>
+              <p class="text-sm leading-7 text-ivory/75">
+                Sleek island minimalism with reef excursions, open-air lounges, and horizon-edge stillness.
+              </p>
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-[11px] tracking-label text-ivory/55">From / night</p>
+                  <p class="mt-1 text-2xl font-medium text-gold">$1,390</p>
+                </div>
+                <button type="button" class="btn-gold rounded-full px-5 py-3 text-xs font-medium tracking-label">Reserve</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider mx-5 sm:mx-8 lg:mx-12"></div>
+
+    <section id="contact" class="px-5 py-16 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="tracking-label text-xs text-ebony/55">Enquiry</p>
+          <h2 class="font-display text-4xl font-light leading-tight text-ebony sm:text-5xl">Tell us how you want the journey to feel.</h2>
+          <p class="mt-4 text-sm leading-7 text-ebony/65 sm:text-base">
+            Share your destination, timing, and travel party. Our team will return with a shortlist that feels calm, exacting, and distinctly yours.
+          </p>
+        </div>
+
+        <form id="enquiryForm" class="luxury-shadow mx-auto mt-10 max-w-4xl rounded-[2rem] bg-white p-6 sm:p-8">
+          <div class="grid gap-5 md:grid-cols-2">
+            <label class="block">
+              <span class="mb-3 block text-xs tracking-label text-ebony/60">Name</span>
+              <input class="input-luxury w-full rounded-2xl px-4 py-4 text-sm text-ebony" type="text" name="name" placeholder="Your full name" required>
+            </label>
+            <label class="block">
+              <span class="mb-3 block text-xs tracking-label text-ebony/60">Destination</span>
+              <input class="input-luxury w-full rounded-2xl px-4 py-4 text-sm text-ebony" type="text" name="destination" placeholder="Where are you dreaming of going?" required>
+            </label>
+            <label class="block">
+              <span class="mb-3 block text-xs tracking-label text-ebony/60">Check-in</span>
+              <input class="input-luxury w-full rounded-2xl px-4 py-4 text-sm text-ebony" type="date" name="checkin" required>
+            </label>
+            <label class="block">
+              <span class="mb-3 block text-xs tracking-label text-ebony/60">Check-out</span>
+              <input class="input-luxury w-full rounded-2xl px-4 py-4 text-sm text-ebony" type="date" name="checkout" required>
+            </label>
+            <label class="block md:col-span-2">
+              <span class="mb-3 block text-xs tracking-label text-ebony/60">Guests</span>
+              <select class="input-luxury w-full rounded-2xl px-4 py-4 text-sm text-ebony" name="guests" required>
+                <option value="">Select number of guests</option>
+                <option>1 guest</option>
+                <option>2 guests</option>
+                <option>3 guests</option>
+                <option>4 guests</option>
+                <option>5+ guests</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn-gold mt-6 inline-flex w-full items-center justify-center rounded-full px-6 py-4 text-xs font-medium tracking-label sm:text-sm">
+            Request Your Itinerary
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="bg-slate px-5 py-10 sm:px-8 lg:px-12" aria-label="Trust signals">
+      <div class="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="flex items-start gap-4 rounded-[1.75rem] border border-white/10 bg-white/5 p-5 text-ivory luxury-shadow">
+          <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+            <path d="m12 3 2.9 5.88L21 9.76l-4.5 4.38L17.56 21 12 18.08 6.44 21l1.06-6.86L3 9.76l6.1-.88L12 3Z" fill="currentColor"></path>
+          </svg>
+          <div>
+            <p class="tracking-label text-[10px] text-ivory/70">Recognition</p>
+            <p class="mt-2 text-sm leading-6 text-ivory">Featured by editorial travel curators for design-led stays and discreet service.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 rounded-[1.75rem] border border-white/10 bg-white/5 p-5 text-ivory luxury-shadow">
+          <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+            <path d="M12 3c3 2.3 5 3 7 3v5c0 4.2-2.5 7.5-7 10-4.5-2.5-7-5.8-7-10V6c2 0 4-.7 7-3Z" fill="none" stroke="currentColor" stroke-width="1.7"></path>
+            <path d="m9.5 12 1.7 1.8 3.3-3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div>
+            <p class="tracking-label text-[10px] text-ivory/70">Confidence</p>
+            <p class="mt-2 text-sm leading-6 text-ivory">Verified partners, secure bookings, and concierge support before arrival and throughout the stay.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 rounded-[1.75rem] border border-white/10 bg-white/5 p-5 text-ivory luxury-shadow">
+          <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+            <path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+          <div>
+            <p class="tracking-label text-[10px] text-ivory/70">Guest Rating</p>
+            <p class="mt-2 text-sm leading-6 text-ivory">Average guest satisfaction of 4.9/5 across our most-booked villas, lodges, and coastal retreats.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 rounded-[1.75rem] border border-white/10 bg-white/5 p-5 text-ivory luxury-shadow">
+          <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+            <path d="M6 18c0-4.4 2.7-7.8 6-10 3.3 2.2 6 5.6 6 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+            <path d="M12 8c-.4 3.8-1.6 7.2-3.5 10M12 8c.4 3.8 1.6 7.2 3.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+          <div>
+            <p class="tracking-label text-[10px] text-ivory/70">Eco Standard</p>
+            <p class="mt-2 text-sm leading-6 text-ivory">A growing collection of low-impact stays with local sourcing, conservation practices, and slower travel access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="bg-ebony px-5 pb-28 pt-14 text-ivory sm:px-8 md:pb-14 lg:px-12">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.3fr_1fr_1fr]">
+      <div>
+        <a href="#home" class="font-display text-4xl font-light">The Nocturnal</a>
+        <p class="mt-5 max-w-md text-sm leading-7 text-ivory/70">
+          A travel house for quiet-luxury itineraries, atmospheric stays, and booking experiences designed to feel deeply considered from the first click.
+        </p>
+      </div>
+      <div>
+        <p class="tracking-label text-xs text-ivory/55">Navigate</p>
+        <div class="mt-5 flex flex-col gap-4 text-sm">
+          <a href="#home" class="transition hover:text-gold">Home</a>
+          <a href="#stays" class="transition hover:text-gold">Stays</a>
+          <a href="#contact" class="transition hover:text-gold">Contact</a>
+        </div>
+      </div>
+      <div>
+        <p class="tracking-label text-xs text-ivory/55">Follow</p>
+        <div class="mt-5 flex items-center gap-3">
+          <a href="#" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-gold hover:text-gold" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <rect x="4.5" y="4.5" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"></rect>
+              <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+              <circle cx="17.3" cy="6.7" r="1" fill="currentColor"></circle>
+            </svg>
+          </a>
+          <a href="#" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-gold hover:text-gold" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="M12 4.5a7.5 7.5 0 0 0-2.6 14.55l.77-2.95c-.2-.4-.34-1.04-.34-1.67 0-1.56.9-2.72 2.03-2.72.96 0 1.42.72 1.42 1.57 0 .96-.61 2.4-.93 3.73-.27 1.11.56 2 1.67 2 2 0 3.54-2.1 3.54-5.12 0-2.67-1.92-4.54-4.66-4.54-3.17 0-5.03 2.38-5.03 4.84 0 .96.37 1.99.83 2.55.09.1.1.19.08.3l-.32 1.29c-.05.2-.17.24-.4.14-1.5-.7-2.43-2.89-2.43-4.66C5.27 8.38 7.72 5 12.38 5c3.74 0 6.65 2.66 6.65 6.22 0 3.71-2.34 6.7-5.59 6.7-1.09 0-2.11-.57-2.46-1.24l-.67 2.55c-.24.91-.9 2.05-1.34 2.74.98.3 2.01.46 3.08.46 4.14 0 7.5-3.36 7.5-7.5S16.14 4.5 12 4.5Z" fill="currentColor"></path>
+            </svg>
+          </a>
+          <a href="#" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-gold hover:text-gold" aria-label="X">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="M5 5h3.6l3 4.3L15.3 5H19l-5.6 6.4L19.5 19H16l-3.4-4.8L8.2 19H4.5l5.9-6.8L5 5Z" fill="currentColor"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-ivory/50 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 The Nocturnal. Crafted for slower arrivals and deeper stays.</p>
+      <div class="flex gap-5">
+        <a href="#" class="transition hover:text-gold">Privacy</a>
+        <a href="#" class="transition hover:text-gold">Terms</a>
+        <a href="#" class="transition hover:text-gold">Legal</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center justify-between rounded-[1.75rem] border border-black/5 bg-white p-2 luxury-shadow md:hidden" aria-label="Mobile navigation">
+    <a href="#home" class="mobile-nav-link active flex min-w-[3.5rem] flex-col items-center gap-1 rounded-2xl px-3 py-2 text-[10px] font-medium tracking-label" data-nav-target="home">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+        <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1v-8.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+      </svg>
+      Home
+    </a>
+    <a href="#stays" class="mobile-nav-link flex min-w-[3.5rem] flex-col items-center gap-1 rounded-2xl px-3 py-2 text-[10px] font-medium tracking-label" data-nav-target="stays">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+        <path d="M4 7h16M6 11h12M8 15h8M10 19h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      Stays
+    </a>
+    <button type="button" class="mobile-nav-link flex min-w-[3.5rem] flex-col items-center gap-1 rounded-2xl px-3 py-2 text-[10px] font-medium tracking-label" data-nav-action="focus-search">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+        <path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14Zm9 16-3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      Search
+    </button>
+    <button type="button" class="mobile-nav-link flex min-w-[3.5rem] flex-col items-center gap-1 rounded-2xl px-3 py-2 text-[10px] font-medium tracking-label" data-nav-action="wishlist">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+        <path d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      Wishlist
+    </button>
+    <a href="#footer" class="mobile-nav-link flex min-w-[3.5rem] flex-col items-center gap-1 rounded-2xl px-3 py-2 text-[10px] font-medium tracking-label" data-nav-target="profile">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+        <path d="M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8Zm-7 8c.8-3.4 3.8-5.5 7-5.5s6.2 2.1 7 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      Profile
+    </a>
+  </nav>
+
+  <div id="wishlistDrawer" class="overlay-backdrop fixed inset-0 z-[70] bg-[#1A1209]/45 p-3 sm:p-6" aria-hidden="true">
+    <div class="absolute inset-0" data-close-wishlist="true" aria-hidden="true"></div>
+    <aside class="drawer-panel absolute right-0 top-0 h-full w-full max-w-xl overflow-hidden rounded-l-[2rem] bg-ivory luxury-shadow sm:max-w-lg" aria-labelledby="wishlistDrawerTitle">
+      <div class="flex h-full flex-col">
+        <div class="flex items-center justify-between border-b border-black/5 px-5 py-5 sm:px-7">
+          <div>
+            <p class="tracking-label text-[11px] text-ebony/55">Saved Stays</p>
+            <h2 id="wishlistDrawerTitle" class="font-display text-4xl font-light text-ebony">Your wishlist</h2>
+          </div>
+          <button id="closeWishlistDrawer" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white text-ebony luxury-shadow" aria-label="Close wishlist">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+              <path d="M6 6 18 18M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="px-5 pb-4 pt-5 sm:px-7">
+          <p class="text-sm leading-7 text-ebony/65">Keep a shortlist of the stays you want to revisit, compare, and book when the timing feels right.</p>
+        </div>
+        <div id="wishlistDrawerItems" class="hide-scrollbar flex-1 overflow-y-auto px-5 pb-6 sm:px-7"></div>
+        <div class="border-t border-black/5 px-5 py-5 sm:px-7">
+          <button id="wishlistExploreButton" type="button" class="btn-ebony inline-flex w-full items-center justify-center rounded-full px-6 py-4 text-xs font-medium tracking-label">Continue Exploring</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="storyViewer" class="overlay-backdrop fixed inset-0 z-[80] bg-[#0B0806]/88 p-0 sm:p-6" aria-hidden="true">
+    <div class="absolute inset-0" data-close-story="true" aria-hidden="true"></div>
+    <section class="story-viewer-shell relative mx-auto flex h-full w-full max-w-6xl items-center justify-center">
+      <div id="storyViewerCard" class="story-viewer-card relative h-full w-full overflow-hidden bg-[#120d09] sm:h-[88svh] sm:max-h-[48rem] sm:max-w-[24rem] sm:rounded-[2rem]">
+        <img id="storyViewerImage" src="" alt="" class="absolute inset-0 h-full w-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/20"></div>
+
+        <div class="absolute inset-x-0 top-0 z-20 p-4 sm:p-5">
+          <div id="storyProgressBars" class="flex gap-1.5"></div>
+          <div class="mt-4 flex items-center justify-between gap-3 text-ivory">
+            <div class="flex min-w-0 items-center gap-3">
+              <div class="rounded-full bg-gold p-[2px]">
+                <img id="storyViewerAvatar" src="" alt="" class="h-10 w-10 rounded-full object-cover">
+              </div>
+              <div class="min-w-0">
+                <p id="storyViewerName" class="truncate text-sm font-medium text-ivory"></p>
+                <p id="storyViewerRole" class="truncate text-[11px] tracking-label text-ivory/70"></p>
+              </div>
+            </div>
+            <button id="closeStoryViewer" type="button" class="overlay-close inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-ivory" aria-label="Close stories">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                <path d="M6 6 18 18M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button id="storyPrevZone" type="button" class="story-nav-zone absolute inset-y-0 left-0 z-10" aria-label="Previous story"></button>
+        <button id="storyNextZone" type="button" class="story-nav-zone absolute inset-y-0 right-0 z-10" aria-label="Next story"></button>
+
+        <div class="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-6">
+          <p class="tracking-label text-[10px] text-gold">Nocturnal Story</p>
+          <h3 id="storyViewerHeadline" class="mt-3 font-display text-4xl font-light leading-tight text-ivory sm:text-[2.8rem]"></h3>
+          <p id="storyViewerCaption" class="mt-4 max-w-sm text-sm leading-7 text-ivory/80"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="reelViewer" class="overlay-backdrop fixed inset-0 z-[82] bg-[#0B0806]/92 p-2 sm:p-6" aria-hidden="true">
+    <div class="absolute inset-0" data-close-reel="true" aria-hidden="true"></div>
+    <section class="reel-viewer-shell relative mx-auto flex h-full w-full max-w-6xl items-center justify-center">
+      <div class="reel-viewer-card relative h-full w-full overflow-hidden bg-black sm:h-[88svh] sm:max-h-[52rem] sm:max-w-[24rem] sm:rounded-[2rem]">
+        <img id="reelViewerImage" src="" alt="" class="reel-cover absolute inset-0 h-full w-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/20"></div>
+
+        <div class="absolute inset-x-4 top-4 z-20">
+          <div class="h-1 rounded-full bg-white/20">
+            <span id="reelProgressFill" class="block h-full rounded-full bg-gold" style="width: 0%"></span>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-3 text-ivory">
+            <div class="min-w-0">
+              <p class="tracking-label text-[10px] text-ivory/70">Nocturnal Reels</p>
+              <p id="reelViewerCreator" class="mt-2 truncate text-sm font-medium text-ivory">The Nocturnal</p>
+            </div>
+            <button id="closeReelViewer" type="button" class="overlay-close inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-ivory" aria-label="Close reels" data-close-reel="true">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                <path d="M6 6 18 18M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="media-pulse absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ebony">
+          <svg viewBox="0 0 24 24" class="ml-1 h-6 w-6" aria-hidden="true">
+            <path d="M8 6.5v11l9-5.5-9-5.5Z" fill="currentColor"></path>
+          </svg>
+        </div>
+
+        <div class="absolute inset-y-0 right-4 z-20 flex flex-col items-center justify-end gap-4 pb-8">
+          <div class="flex flex-col items-center gap-2">
+            <button id="reelLikeButton" type="button" class="reel-action inline-flex h-12 w-12 items-center justify-center rounded-full" aria-label="Like reel">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                <path d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <span id="reelLikeCount" class="text-[10px] tracking-label text-ivory/75"></span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <button id="reelSaveButton" type="button" class="reel-action inline-flex h-12 w-12 items-center justify-center rounded-full" aria-label="Save related stay">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                <path d="M7 4.5h10A1.5 1.5 0 0 1 18.5 6v14l-6.5-4-6.5 4V6A1.5 1.5 0 0 1 7 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <span id="reelSaveLabel" class="text-[10px] tracking-label text-ivory/75">Save</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <button id="reelShareButton" type="button" class="reel-action inline-flex h-12 w-12 items-center justify-center rounded-full" aria-label="Share reel">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true">
+                <path d="M14 5h5v5M10 14 19 5M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <span class="text-[10px] tracking-label text-ivory/75">Share</span>
+          </div>
+        </div>
+
+        <div class="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-6">
+          <p id="reelViewerKicker" class="tracking-label text-[10px] text-gold"></p>
+          <h3 id="reelViewerTitle" class="mt-3 max-w-[15rem] font-display text-4xl font-light leading-tight text-ivory sm:text-[2.8rem]"></h3>
+          <div class="mt-4 flex items-center gap-3">
+            <span id="reelViewerViews" class="rounded-full bg-white/92 px-3 py-2 text-[10px] font-medium tracking-label text-ebony"></span>
+            <span class="rounded-full border border-white/10 bg-white/10 px-3 py-2 text-[10px] tracking-label text-ivory/75">Curated motion</span>
+          </div>
+          <p id="reelViewerCaption" class="mt-4 max-w-[16rem] text-sm leading-7 text-ivory/80"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast fixed right-4 top-4 z-[60] max-w-sm rounded-[1.5rem] border border-gold-soft bg-white p-4 text-ebony luxury-shadow" role="status" aria-live="polite">
+    <p id="toastLabel" class="text-xs tracking-label text-ebony/55">Success</p>
+    <p id="toastMessage" class="mt-1 text-sm leading-6 text-ebony/80"></p>
+  </div>
+
+  <script>
+    const storageKey = "the-nocturnal-wishlist";
+    const body = document.body;
+    const siteHeader = document.getElementById("siteHeader");
+    const wishlistButtons = [...document.querySelectorAll(".wishlist-toggle")];
+    const wishlistSummary = document.getElementById("wishlistSummary");
+    const wishlistCount = document.getElementById("wishlistCount");
+    const wishlistDrawer = document.getElementById("wishlistDrawer");
+    const wishlistDrawerItems = document.getElementById("wishlistDrawerItems");
+    const closeWishlistDrawerButton = document.getElementById("closeWishlistDrawer");
+    const wishlistExploreButton = document.getElementById("wishlistExploreButton");
+    const storyTriggers = [...document.querySelectorAll(".story-trigger")];
+    const reelTriggers = [...document.querySelectorAll(".reel-trigger")];
+    const storyViewer = document.getElementById("storyViewer");
+    const storyViewerShell = storyViewer.querySelector(".story-viewer-shell");
+    const storyViewerCard = document.getElementById("storyViewerCard");
+    const storyProgressBars = document.getElementById("storyProgressBars");
+    const storyViewerImage = document.getElementById("storyViewerImage");
+    const storyViewerAvatar = document.getElementById("storyViewerAvatar");
+    const storyViewerName = document.getElementById("storyViewerName");
+    const storyViewerRole = document.getElementById("storyViewerRole");
+    const storyViewerHeadline = document.getElementById("storyViewerHeadline");
+    const storyViewerCaption = document.getElementById("storyViewerCaption");
+    const closeStoryViewerButton = document.getElementById("closeStoryViewer");
+    const storyPrevZone = document.getElementById("storyPrevZone");
+    const storyNextZone = document.getElementById("storyNextZone");
+    const reelViewer = document.getElementById("reelViewer");
+    const reelViewerShell = reelViewer.querySelector(".reel-viewer-shell");
+    const reelViewerCard = reelViewer.querySelector(".reel-viewer-card");
+    const reelViewerImage = document.getElementById("reelViewerImage");
+    const reelViewerCreator = document.getElementById("reelViewerCreator");
+    const reelViewerKicker = document.getElementById("reelViewerKicker");
+    const reelViewerTitle = document.getElementById("reelViewerTitle");
+    const reelViewerViews = document.getElementById("reelViewerViews");
+    const reelViewerCaption = document.getElementById("reelViewerCaption");
+    const reelProgressFill = document.getElementById("reelProgressFill");
+    const closeReelViewerButton = document.getElementById("closeReelViewer");
+    const reelLikeButton = document.getElementById("reelLikeButton");
+    const reelSaveButton = document.getElementById("reelSaveButton");
+    const reelShareButton = document.getElementById("reelShareButton");
+    const reelLikeCount = document.getElementById("reelLikeCount");
+    const reelSaveLabel = document.getElementById("reelSaveLabel");
+    const searchForm = document.getElementById("heroSearchForm");
+    const searchInput = document.getElementById("heroSearchInput");
+    const searchButton = document.getElementById("heroSearchButton");
+    const enquiryForm = document.getElementById("enquiryForm");
+    const stays = [...document.querySelectorAll(".stay-card")];
+    const themeButtons = [...document.querySelectorAll(".theme-chip")];
+    const themesRow = document.getElementById("themesRow");
+    const themesStatus = document.getElementById("themesStatus");
+    const mobileNavLinks = [...document.querySelectorAll(".mobile-nav-link")];
+    const toast = document.getElementById("toast");
+    const toastLabel = document.getElementById("toastLabel");
+    const toastMessage = document.getElementById("toastMessage");
+
+    const stayCatalog = Object.fromEntries(
+      stays.map((stay) => {
+        const id = stay.dataset.item;
+        return [id, {
+          id,
+          title: stay.querySelector("h3").textContent.trim(),
+          location: stay.querySelector("p.mt-2").textContent.trim(),
+          price: stay.querySelector(".text-2xl").textContent.trim(),
+          image: stay.querySelector("img").src
+        }];
+      })
+    );
+
+    const stories = storyTriggers.map((trigger, index) => ({
+      id: "story-" + index,
+      name: trigger.dataset.storyName,
+      role: trigger.dataset.storyTitle,
+      image: trigger.dataset.storyImage,
+      avatar: trigger.querySelector("img").src,
+      caption: trigger.dataset.storyCaption
+    }));
+
+    const reels = reelTriggers.map((trigger, index) => ({
+      id: "reel-" + index,
+      title: trigger.dataset.reelTitle,
+      subtitle: trigger.dataset.reelSubtitle,
+      views: trigger.dataset.reelViews,
+      likes: trigger.dataset.reelLikes,
+      item: trigger.dataset.reelItem,
+      image: trigger.dataset.reelImage,
+      caption: trigger.dataset.reelCaption
+    }));
+
+    let toastTimer;
+    let headerRevealTimer;
+    let lastFocusedElement = null;
+    let activeStoryIndex = 0;
+    let storyProgressRaf = 0;
+    let storyStartTime = 0;
+    let storyElapsed = 0;
+    let storyPaused = false;
+    let storyTouchStartX = 0;
+    const seenStories = new Set();
+    let activeReelIndex = 0;
+    let reelProgressRaf = 0;
+    let reelStartTime = 0;
+    let reelTouchStartY = 0;
+
+    const storyDuration = 4600;
+    const reelDuration = 7200;
+    const reelLikeState = {};
+
+    function toggleBodyLock(locked) {
+      body.classList.toggle("modal-open", locked);
+    }
+
+    function syncBodyLock() {
+      toggleBodyLock(
+        wishlistDrawer.classList.contains("open") ||
+        storyViewer.classList.contains("open") ||
+        reelViewer.classList.contains("open")
+      );
+    }
+
+    function syncHeaderSurface() {
+      siteHeader.classList.toggle("nav-surface", window.scrollY > 24);
+    }
+
+    function handleHeaderScroll() {
+      syncHeaderSurface();
+
+      if (window.scrollY <= 12) {
+        clearTimeout(headerRevealTimer);
+        siteHeader.classList.remove("nav-hidden");
+        return;
+      }
+
+      siteHeader.classList.add("nav-hidden");
+      clearTimeout(headerRevealTimer);
+      headerRevealTimer = window.setTimeout(() => {
+        siteHeader.classList.remove("nav-hidden");
+        syncHeaderSurface();
+      }, 160);
+    }
+
+    function getWishlist() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function setWishlist(items) {
+      localStorage.setItem(storageKey, JSON.stringify(items));
+    }
+
+    function showToast(message, label = "Success") {
+      toastLabel.textContent = label;
+      toastMessage.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function setMobileNavState(target) {
+      mobileNavLinks.forEach((link) => {
+        const linkTarget = link.dataset.navTarget || link.dataset.navAction;
+        link.classList.toggle("active", linkTarget === target);
+      });
+    }
+
+    function getScrollBehavior() {
+      return "auto";
+    }
+
+    function scrollToSection(hash) {
+      if (!hash || hash === "#") {
+        return false;
+      }
+
+      const behavior = getScrollBehavior();
+      if (hash === "#home") {
+        window.scrollTo({ top: 0, behavior });
+      }
+
+      const target = document.querySelector(hash);
+      if (!target) {
+        return false;
+      }
+
+      const root = document.scrollingElement || document.documentElement;
+      const headerOffset = hash === "#home" ? 0 : 112;
+      const targetTop = hash === "#home"
+        ? 0
+        : Math.max(0, root.scrollTop + target.getBoundingClientRect().top - headerOffset);
+
+      if (behavior === "auto") {
+        root.scrollTop = targetTop;
+        document.documentElement.scrollTop = targetTop;
+        document.body.scrollTop = targetTop;
+        window.scrollTo(0, targetTop);
+      } else {
+        window.scrollTo({ top: targetTop, behavior });
+      }
+
+      if (window.location.hash !== hash) {
+        if (history.replaceState) {
+          history.replaceState(null, "", hash);
+        } else {
+          window.location.hash = hash;
+        }
+      }
+
+      if (hash === "#home") {
+        setMobileNavState("home");
+      } else if (hash === "#stays") {
+        setMobileNavState("stays");
+      } else if (hash === "#contact") {
+        setMobileNavState("profile");
+      }
+
+      return true;
+    }
+
+    function closeStoryViewer(restoreFocus = true) {
+      cancelAnimationFrame(storyProgressRaf);
+      storyPaused = false;
+      storyViewer.classList.remove("open");
+      storyViewer.setAttribute("aria-hidden", "true");
+      syncStoryTriggers();
+      syncBodyLock();
+      if (restoreFocus && lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function syncStoryTriggers() {
+      storyTriggers.forEach((trigger, index) => {
+        const story = stories[index];
+        trigger.classList.toggle("active", storyViewer.classList.contains("open") && index === activeStoryIndex);
+        trigger.classList.toggle("viewed", seenStories.has(story.id));
+      });
+    }
+
+    function renderStoryProgressBars() {
+      if (storyProgressBars.children.length === stories.length) {
+        return;
+      }
+
+      storyProgressBars.innerHTML = stories.map(() => `
+        <span class="story-progress-track h-1 flex-1 overflow-hidden rounded-full">
+          <span class="story-progress-fill block h-full rounded-full"></span>
+        </span>
+      `).join("");
+    }
+
+    function updateStoryProgress(progress) {
+      [...storyProgressBars.querySelectorAll(".story-progress-fill")].forEach((bar, index) => {
+        if (index < activeStoryIndex) {
+          bar.style.width = "100%";
+        } else if (index === activeStoryIndex) {
+          bar.style.width = Math.max(0, Math.min(progress, 1)) * 100 + "%";
+        } else {
+          bar.style.width = "0%";
+        }
+      });
+    }
+
+    function startStoryProgress(resetElapsed = true) {
+      cancelAnimationFrame(storyProgressRaf);
+      if (resetElapsed) {
+        storyElapsed = 0;
+      }
+      storyPaused = false;
+      storyStartTime = performance.now() - storyElapsed;
+
+      const step = (now) => {
+        storyElapsed = now - storyStartTime;
+        const progress = Math.min(storyElapsed / storyDuration, 1);
+        updateStoryProgress(progress);
+
+        if (progress >= 1) {
+          goToStory(activeStoryIndex + 1);
+          return;
+        }
+
+        storyProgressRaf = window.requestAnimationFrame(step);
+      };
+
+      storyProgressRaf = window.requestAnimationFrame(step);
+    }
+
+    function pauseStoryProgress() {
+      if (!storyViewer.classList.contains("open") || storyPaused) {
+        return;
+      }
+
+      storyPaused = true;
+      cancelAnimationFrame(storyProgressRaf);
+    }
+
+    function resumeStoryProgress() {
+      if (!storyViewer.classList.contains("open") || !storyPaused) {
+        return;
+      }
+
+      storyPaused = false;
+      startStoryProgress(false);
+    }
+
+    function renderStory(index) {
+      const story = stories[index];
+      activeStoryIndex = index;
+      seenStories.add(story.id);
+      renderStoryProgressBars();
+
+      storyViewerImage.src = story.image;
+      storyViewerImage.alt = story.name;
+      storyViewerAvatar.src = story.avatar;
+      storyViewerAvatar.alt = story.name;
+      storyViewerName.textContent = story.name;
+      storyViewerRole.textContent = story.role;
+      storyViewerHeadline.textContent = story.name + " / " + story.role;
+      storyViewerCaption.textContent = story.caption;
+
+      syncStoryTriggers();
+      updateStoryProgress(0);
+      startStoryProgress(true);
+    }
+
+    function openStoryViewer(index, trigger) {
+      lastFocusedElement = trigger || document.activeElement;
+      closeWishlistDrawer(false);
+      closeReelViewer(false);
+      storyViewer.classList.add("open");
+      storyViewer.setAttribute("aria-hidden", "false");
+      renderStory(index);
+      syncBodyLock();
+    }
+
+    function goToStory(nextIndex) {
+      if (nextIndex >= stories.length) {
+        closeStoryViewer();
+        return;
+      }
+
+      renderStory(Math.max(0, nextIndex));
+    }
+
+    function closeReelViewer(restoreFocus = true) {
+      cancelAnimationFrame(reelProgressRaf);
+      reelViewer.classList.remove("open");
+      reelViewer.setAttribute("aria-hidden", "true");
+      reelProgressFill.style.width = "0%";
+      syncReelTriggers();
+      syncBodyLock();
+      if (restoreFocus && lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function startReelProgress() {
+      cancelAnimationFrame(reelProgressRaf);
+      reelStartTime = performance.now();
+
+      const step = (now) => {
+        const progress = ((now - reelStartTime) % reelDuration) / reelDuration;
+        reelProgressFill.style.width = progress * 100 + "%";
+        reelProgressRaf = window.requestAnimationFrame(step);
+      };
+
+      reelProgressRaf = window.requestAnimationFrame(step);
+    }
+
+    function syncReelActions() {
+      const reel = reels[activeReelIndex];
+      const liked = Boolean(reelLikeState[reel.id]);
+      const saved = Boolean(reel.item) && getWishlist().includes(reel.item);
+
+      reelLikeButton.classList.toggle("active", liked);
+      reelLikeCount.textContent = reel.likes;
+      reelSaveButton.classList.toggle("active", saved);
+      reelSaveLabel.textContent = saved ? "Saved" : "Save";
+    }
+
+    function syncReelTriggers() {
+      reelTriggers.forEach((trigger, index) => {
+        trigger.classList.toggle("active", reelViewer.classList.contains("open") && index === activeReelIndex);
+      });
+    }
+
+    function toggleReelLike(showFeedback = true) {
+      const reel = reels[activeReelIndex];
+      reelLikeState[reel.id] = !reelLikeState[reel.id];
+      syncReelActions();
+      if (showFeedback) {
+        showToast(reel.title + " received a quiet nod.", "Liked");
+      }
+    }
+
+    function renderReel(index) {
+      const reel = reels[index];
+      activeReelIndex = index;
+
+      reelViewerImage.src = reel.image;
+      reelViewerImage.alt = reel.title;
+      reelViewerCreator.textContent = "The Nocturnal";
+      reelViewerKicker.textContent = reel.subtitle;
+      reelViewerTitle.textContent = reel.title;
+      reelViewerViews.textContent = reel.views;
+      reelViewerCaption.textContent = reel.caption;
+
+      syncReelTriggers();
+      syncReelActions();
+      startReelProgress();
+    }
+
+    function openReelViewer(index, trigger) {
+      lastFocusedElement = trigger || document.activeElement;
+      closeWishlistDrawer(false);
+      closeStoryViewer(false);
+      reelViewer.classList.add("open");
+      reelViewer.setAttribute("aria-hidden", "false");
+      renderReel(index);
+      syncBodyLock();
+    }
+
+    function goToReel(nextIndex) {
+      if (nextIndex < 0) {
+        nextIndex = reels.length - 1;
+      }
+      if (nextIndex >= reels.length) {
+        nextIndex = 0;
+      }
+      renderReel(nextIndex);
+    }
+
+    function renderWishlistDrawer() {
+      const wishlist = getWishlist();
+
+      if (!wishlist.length) {
+        wishlistDrawerItems.innerHTML = `
+          <div class="flex h-full min-h-[16rem] flex-col items-center justify-center rounded-[1.75rem] border border-dashed border-black/10 bg-white px-6 py-10 text-center luxury-shadow">
+            <div class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ebony text-ivory">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true">
+                <path d="M12 20.25s-6.25-3.77-8.85-8.12c-1.89-3.16-.91-7.55 2.29-9.1C7.61 1.94 10.2 2.66 12 4.7c1.8-2.04 4.39-2.76 6.56-1.67 3.2 1.55 4.18 5.94 2.29 9.1C18.25 16.48 12 20.25 12 20.25Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <h3 class="mt-5 font-display text-3xl font-light text-ebony">Nothing saved yet</h3>
+            <p class="mt-3 max-w-sm text-sm leading-7 text-ebony/65">Tap the heart on any stay to keep it close. Your shortlist will appear here with images, pricing, and quick remove actions.</p>
+          </div>
+        `;
+        return;
+      }
+
+      wishlistDrawerItems.innerHTML = wishlist.map((id) => {
+        const stay = stayCatalog[id];
+        if (!stay) {
+          return "";
+        }
+
+        return `
+          <article class="mb-4 overflow-hidden rounded-[1.75rem] bg-white luxury-shadow last:mb-0">
+            <div class="grid gap-0 sm:grid-cols-[9rem_1fr]">
+              <div class="h-full min-h-[11rem] overflow-hidden">
+                <img src="${stay.image}" alt="${stay.title}" class="h-full w-full object-cover">
+              </div>
+              <div class="flex flex-col justify-between gap-5 p-5">
+                <div>
+                  <p class="tracking-label text-[10px] text-ebony/50">Saved Stay</p>
+                  <h3 class="mt-2 font-display text-3xl font-light text-ebony">${stay.title}</h3>
+                  <p class="mt-2 text-sm tracking-label text-ebony/55">${stay.location}</p>
+                  <p class="mt-5 text-xl font-medium text-gold">${stay.price}</p>
+                </div>
+                <div class="flex flex-col gap-3 sm:flex-row">
+                  <button type="button" class="wishlist-remove btn-ebony inline-flex items-center justify-center rounded-full px-5 py-3 text-xs font-medium tracking-label" data-remove-id="${stay.id}">Remove</button>
+                  <button type="button" class="wishlist-jump inline-flex items-center justify-center rounded-full border border-black/10 bg-ivory px-5 py-3 text-xs font-medium tracking-label text-ebony" data-jump-id="${stay.id}">View Stay</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openWishlistDrawer(trigger) {
+      lastFocusedElement = trigger || document.activeElement;
+      closeStoryViewer(false);
+      closeReelViewer(false);
+      renderWishlistDrawer();
+      wishlistDrawer.classList.add("open");
+      wishlistDrawer.setAttribute("aria-hidden", "false");
+      setMobileNavState("wishlist");
+      syncBodyLock();
+    }
+
+    function closeWishlistDrawer(restoreFocus = true) {
+      wishlistDrawer.classList.remove("open");
+      wishlistDrawer.setAttribute("aria-hidden", "true");
+      syncBodyLock();
+      if (restoreFocus && lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function updateWishlistUI() {
+      const wishlist = getWishlist();
+      wishlistButtons.forEach((button) => {
+        const item = button.dataset.item;
+        const active = wishlist.includes(item);
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      wishlistCount.textContent = wishlist.length;
+      wishlistSummary.classList.toggle("active", wishlist.length > 0);
+
+      if (wishlistDrawer.classList.contains("open")) {
+        renderWishlistDrawer();
+      }
+
+      if (reelViewer.classList.contains("open")) {
+        syncReelActions();
+      }
+    }
+
+    function toggleWishlist(item) {
+      const wishlist = getWishlist();
+      const nextWishlist = wishlist.includes(item)
+        ? wishlist.filter((entry) => entry !== item)
+        : [...wishlist, item];
+
+      setWishlist(nextWishlist);
+      updateWishlistUI();
+
+      const stay = stayCatalog[item];
+      const title = stay ? stay.title : "stay";
+      const isSaved = nextWishlist.includes(item);
+
+      showToast(
+        isSaved ? title + " was saved to your wishlist." : title + " was removed from your wishlist.",
+        isSaved ? "Wishlist" : "Updated"
+      );
+    }
+
+    function searchStays() {
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        showToast("Start with a place, mood, or stay type and we'll guide you there.", "Search");
+        searchInput.focus();
+        return;
+      }
+
+      const matchingStay = stays.find((stay) => stay.dataset.search.includes(query));
+      scrollToSection("#stays");
+      setMobileNavState("stays");
+
+      if (matchingStay) {
+        if (matchingStay.classList.contains("stay-card-hidden")) {
+          activateTheme("all");
+        }
+        window.setTimeout(() => {
+          matchingStay.scrollIntoView({ behavior: getScrollBehavior(), inline: "center", block: "nearest" });
+        }, 300);
+        const title = matchingStay.querySelector("h3").textContent;
+        showToast("We found " + title + " for your search.", "Search");
+      } else {
+        showToast('We\'re curating stays for "' + searchInput.value.trim() + '". Explore the shortlist below.', "Search");
+      }
+    }
+
+    function activateTheme(theme) {
+      const activeButton = themeButtons.find((button) => button.dataset.theme === theme);
+      const label = activeButton ? activeButton.dataset.label : "Selected";
+      let firstVisibleStay = null;
+      let visibleCount = 0;
+
+      themeButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.theme === theme);
+      });
+
+      stays.forEach((stay) => {
+        const shouldShow = theme === "all" || stay.dataset.theme === theme;
+        stay.classList.toggle("stay-card-hidden", !shouldShow);
+        stay.setAttribute("aria-hidden", String(!shouldShow));
+        if (shouldShow) {
+          visibleCount += 1;
+          if (!firstVisibleStay) {
+            firstVisibleStay = stay;
+          }
+        }
+      });
+
+      if (activeButton) {
+        activeButton.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
+      if (themesStatus) {
+        themesStatus.textContent = theme === "all"
+          ? "All categories are showing. Choose a mood to narrow the collection."
+          : label + " is now active. Showing " + visibleCount + " curated stay" + (visibleCount === 1 ? "" : "s") + ".";
+      }
+
+      scrollToSection("#stays");
+
+      if (theme === "all") {
+        showToast("Showing the full Nocturnal collection.", "Themes");
+        setMobileNavState("stays");
+        return;
+      }
+
+      if (firstVisibleStay) {
+        window.setTimeout(() => {
+          firstVisibleStay.scrollIntoView({ behavior: getScrollBehavior(), inline: "center", block: "nearest" });
+        }, 280);
+        showToast(label + " is ready below.", "Themes");
+      } else {
+        showToast("No stays match that category yet. Showing the full collection instead.", "Themes");
+        activateTheme("all");
+        return;
+      }
+
+      setMobileNavState("stays");
+    }
+
+    wishlistButtons.forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleWishlist(button.dataset.item);
+      });
+    });
+
+    wishlistSummary.addEventListener("click", () => {
+      openWishlistDrawer(wishlistSummary);
+    });
+
+    closeWishlistDrawerButton.addEventListener("click", () => {
+      closeWishlistDrawer();
+    });
+
+    wishlistExploreButton.addEventListener("click", () => {
+      closeWishlistDrawer(false);
+      scrollToSection("#stays");
+      setMobileNavState("stays");
+      syncBodyLock();
+    });
+
+    wishlistDrawer.addEventListener("click", (event) => {
+      if (event.target.closest('[data-close-wishlist="true"]')) {
+        closeWishlistDrawer();
+        return;
+      }
+
+      const removeButton = event.target.closest(".wishlist-remove");
+      if (removeButton) {
+        toggleWishlist(removeButton.dataset.removeId);
+        return;
+      }
+
+      const jumpButton = event.target.closest(".wishlist-jump");
+      if (jumpButton) {
+        closeWishlistDrawer(false);
+        const stay = document.querySelector('.stay-card[data-item="' + jumpButton.dataset.jumpId + '"]');
+        if (stay) {
+          if (stay.classList.contains("stay-card-hidden")) {
+            activateTheme("all");
+          }
+          scrollToSection("#stays");
+          window.setTimeout(() => {
+            stay.scrollIntoView({ behavior: getScrollBehavior(), inline: "center", block: "nearest" });
+          }, 260);
+        }
+      }
+    });
+
+    storyTriggers.forEach((trigger, index) => {
+      trigger.addEventListener("click", () => {
+        openStoryViewer(index, trigger);
+      });
+    });
+
+    storyPrevZone.addEventListener("click", () => {
+      if (activeStoryIndex > 0) {
+        goToStory(activeStoryIndex - 1);
+      } else {
+        renderStory(activeStoryIndex);
+      }
+    });
+
+    storyNextZone.addEventListener("click", () => {
+      goToStory(activeStoryIndex + 1);
+    });
+
+    closeStoryViewerButton.addEventListener("click", () => {
+      closeStoryViewer();
+    });
+
+    storyViewer.addEventListener("click", (event) => {
+      if (
+        event.target === storyViewerShell ||
+        event.target.closest('[data-close-story="true"]')
+      ) {
+        closeStoryViewer();
+      }
+    });
+
+    storyViewerCard.addEventListener("mouseenter", pauseStoryProgress);
+    storyViewerCard.addEventListener("mouseleave", resumeStoryProgress);
+    storyViewerCard.addEventListener("touchstart", (event) => {
+      storyTouchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    storyViewerCard.addEventListener("touchend", (event) => {
+      const deltaX = event.changedTouches[0].clientX - storyTouchStartX;
+      if (deltaX > 40 && activeStoryIndex > 0) {
+        goToStory(activeStoryIndex - 1);
+      } else if (deltaX < -40) {
+        goToStory(activeStoryIndex + 1);
+      }
+    }, { passive: true });
+
+    reelTriggers.forEach((trigger, index) => {
+      trigger.addEventListener("click", () => {
+        openReelViewer(index, trigger);
+      });
+    });
+
+    closeReelViewerButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeReelViewer();
+    });
+
+    reelViewer.addEventListener("click", (event) => {
+      if (
+        event.target === reelViewerShell ||
+        event.target.closest('[data-close-reel="true"]')
+      ) {
+        closeReelViewer();
+      }
+    });
+
+    reelLikeButton.addEventListener("click", () => {
+      toggleReelLike(true);
+    });
+
+    reelSaveButton.addEventListener("click", () => {
+      const reel = reels[activeReelIndex];
+      if (!reel.item) {
+        return;
+      }
+      toggleWishlist(reel.item);
+      syncReelActions();
+    });
+
+    reelShareButton.addEventListener("click", () => {
+      showToast("Share this reel with your travel circle.", "Share");
+    });
+
+    reelViewerCard.addEventListener("dblclick", () => {
+      if (!reelViewer.classList.contains("open")) {
+        return;
+      }
+      toggleReelLike(true);
+    });
+    reelViewerCard.addEventListener("touchstart", (event) => {
+      reelTouchStartY = event.changedTouches[0].clientY;
+    }, { passive: true });
+    reelViewerCard.addEventListener("touchend", (event) => {
+      const deltaY = event.changedTouches[0].clientY - reelTouchStartY;
+      if (deltaY < -50) {
+        goToReel(activeReelIndex + 1);
+      } else if (deltaY > 50) {
+        goToReel(activeReelIndex - 1);
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        if (reelViewer.classList.contains("open")) {
+          closeReelViewer();
+          return;
+        }
+
+        if (storyViewer.classList.contains("open")) {
+          closeStoryViewer();
+          return;
+        }
+
+        if (wishlistDrawer.classList.contains("open")) {
+          closeWishlistDrawer();
+        }
+      }
+
+      if (storyViewer.classList.contains("open")) {
+        if (event.key === "ArrowRight") {
+          goToStory(activeStoryIndex + 1);
+        }
+        if (event.key === "ArrowLeft" && activeStoryIndex > 0) {
+          goToStory(activeStoryIndex - 1);
+        }
+      }
+
+      if (reelViewer.classList.contains("open")) {
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          goToReel(activeReelIndex + 1);
+        }
+        if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          goToReel(activeReelIndex - 1);
+        }
+      }
+    });
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      searchStays();
+    });
+
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        searchStays();
+      }
+    });
+
+    searchButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      searchStays();
+    });
+
+    enquiryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(enquiryForm);
+      const requiredFields = ["name", "destination", "checkin", "checkout", "guests"];
+      const hasAllValues = requiredFields.every((field) => String(formData.get(field) || "").trim());
+
+      if (!hasAllValues) {
+        showToast("Please complete every enquiry field before sending your request.", "Check details");
+        return;
+      }
+
+      showToast("Your enquiry has been received. Our concierge will respond with tailored options shortly.", "Enquiry sent");
+      enquiryForm.reset();
+      setMobileNavState("profile");
+    });
+
+    themeButtons.forEach((button) => {
+      button.addEventListener("click", () => activateTheme(button.dataset.theme));
+    });
+
+    document.getElementById("themesPrev").addEventListener("click", () => {
+      themesRow.scrollBy({ left: -280, behavior: "smooth" });
+    });
+
+    document.getElementById("themesNext").addEventListener("click", () => {
+      themesRow.scrollBy({ left: 280, behavior: "smooth" });
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const action = link.dataset.navAction;
+        const target = link.dataset.navTarget;
+
+        if (action === "focus-search") {
+          event.preventDefault();
+          scrollToSection("#home");
+          window.setTimeout(() => searchInput.focus(), 300);
+          setMobileNavState("focus-search");
+          return;
+        }
+
+        if (action === "wishlist") {
+          event.preventDefault();
+          openWishlistDrawer(link);
+          return;
+        }
+
+        if (target) {
+          setMobileNavState(target);
+        }
+      });
+    });
+
+    window.addEventListener("scroll", handleHeaderScroll, { passive: true });
+    handleHeaderScroll();
+    updateWishlistUI();
+  </script>
+</body>
+</html>
